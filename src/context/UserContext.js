@@ -1,0 +1,22 @@
+// ./contexts/UserContext.js
+import React, { createContext, useState, useContext } from 'react';
+
+const UserContext = createContext();
+
+export const useUser = () => useContext(UserContext);
+
+export const UserProvider = ({ children }) => {
+  const [user, setUser] = useState({
+    nome: '',
+    email: '',
+    dataNascimento: '',
+    cpf: '',
+    telefone: '',
+  });
+
+  return (
+    <UserContext.Provider value={{ user, setUser }}>
+      {children}
+    </UserContext.Provider>
+  );
+};
